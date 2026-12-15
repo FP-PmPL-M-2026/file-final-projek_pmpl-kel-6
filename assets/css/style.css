@@ -1,0 +1,100 @@
+/* ==========================================================
+   Gaya pelengkap (layout utama memakai Tailwind, komponen
+   form/modal/tabel/toast memakai Bootstrap 5)
+   ========================================================== */
+:root {
+  --hutan: #174333;
+  --hutan-2: #22573d;
+  --gelap: #102a22;
+  --lime: #dff57a;
+  --kertas: #f4f7f3;
+  --tinta: #152a23;
+  --redup: #5b6b65;
+  --garis: #dde5e0;
+  --mint: #e7f1e9;
+  --bs-body-font-family: 'Inter', system-ui, sans-serif;
+  --bs-body-color: #152a23;
+  --bs-border-color: #dde5e0;
+}
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--tinta); background: var(--kertas); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -.02em; font-weight: 700; }
+a { text-decoration: none; }
+
+/* ---------- Komponen umum ---------- */
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; }
+.badge-s { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.s-hijau  { background: #e5f1e8; color: #1f5a3d; }
+.s-kuning { background: #fdf0d2; color: #7a4f08; }
+.s-merah  { background: #fbe8e3; color: #94392a; }
+.s-biru   { background: #e8f0fa; color: #2f4f7a; }
+.s-abu    { background: #edf0ee; color: #5b6b65; }
+
+.btn-hutan { --bs-btn-bg: var(--hutan); --bs-btn-border-color: var(--hutan); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #0f3125; --bs-btn-hover-border-color: #0f3125; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #0f3125; --bs-btn-active-color: #fff; --bs-btn-disabled-bg: #8aa096;
+  --bs-btn-disabled-border-color: #8aa096; --bs-btn-disabled-color: #fff; font-weight: 600; }
+.btn-lime { --bs-btn-bg: var(--lime); --bs-btn-border-color: var(--lime); --bs-btn-color: var(--gelap);
+  --bs-btn-hover-bg: #d2ea63; --bs-btn-hover-border-color: #d2ea63; --bs-btn-active-bg: #d2ea63; font-weight: 700; }
+.btn-garis { --bs-btn-bg: #fff; --bs-btn-border-color: var(--garis); --bs-btn-color: var(--hutan);
+  --bs-btn-hover-bg: var(--mint); --bs-btn-hover-border-color: var(--garis); --bs-btn-hover-color: var(--hutan);
+  --bs-btn-active-bg: var(--mint); font-weight: 600; }
+.btn-bahaya { --bs-btn-bg: #fff; --bs-btn-border-color: #ecd0c9; --bs-btn-color: #94392a;
+  --bs-btn-hover-bg: #fbe8e3; --bs-btn-hover-border-color: #ecd0c9; --bs-btn-hover-color: #94392a; font-weight: 600; }
+.form-control:focus, .form-select:focus, .btn-check:focus-visible + .btn, .btn:focus-visible {
+  border-color: var(--hutan-2); box-shadow: 0 0 0 .2rem rgba(34, 87, 61, .2); }
+
+/* ---------- ADMIN (khusus desktop / laptop / MacBook) ---------- */
+.admin { font-size: 13px; min-width: 1024px; }
+.admin .form-control, .admin .form-select, .admin .btn { font-size: 13px; border-radius: 7px; }
+.admin .form-label { font-size: 11px; font-weight: 600; color: var(--redup); margin-bottom: 5px; }
+.nav-admin a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; color: #d5e2dc; font-weight: 500; }
+.nav-admin a:hover { background: rgba(255,255,255,.07); color: #fff; }
+.nav-admin a.aktif { background: var(--lime); color: var(--gelap); font-weight: 700; }
+.hero { position: relative; overflow: hidden; background: var(--hutan); color: #fff; border-radius: 14px; }
+.hero::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 38%; pointer-events: none;
+  background: repeating-linear-gradient(132deg, transparent 0 30px, rgba(255,255,255,.12) 30px 31px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.hero > * { position: relative; z-index: 1; }
+.tabel { --bs-table-bg: transparent; margin: 0; }
+.tabel thead th { background: #f0f4f1; color: var(--redup); font-size: 11px; font-weight: 700; padding: 10px; border: 0; white-space: nowrap; }
+.tabel thead th:first-child { border-radius: 7px 0 0 7px; }
+.tabel thead th:last-child { border-radius: 0 7px 7px 0; }
+.tabel tbody td { padding: 9px 10px; vertical-align: middle; color: var(--redup); }
+.tabel tbody tr[data-row] { cursor: pointer; }
+.tabel tbody tr:hover td { background: #f7faf6; }
+.tabel tbody tr.dipilih td { background: #f1f8ec; }
+.tabel .utama { display: block; color: var(--tinta); font-weight: 700; }
+.tabel .sub { font-size: 11px; }
+.tabel .angka { color: var(--tinta); font-weight: 700; white-space: nowrap; }
+.aksi { border: 0; background: none; color: var(--hutan); font-weight: 700; font-size: 12px; padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
+.tabel tr.dipilih .aksi-solid, .aksi-solid { background: var(--hutan); color: #fff; }
+.hanya-desktop { display: none; }
+@media (max-width: 1023.98px) {
+  .admin { min-width: 0; }
+  .admin .app-admin, .admin .modal, .admin .toast-container { display: none !important; }
+  .hanya-desktop { display: flex; }
+}
+
+/* ---------- TENANT (mobile-first) ---------- */
+.tenant { background: #f8f9f4; }
+.tenant .form-control, .tenant .form-select { border-radius: 10px; padding: .65rem .8rem; font-size: 16px; }
+.tenant .btn { border-radius: 12px; }
+.label-atas { color: #22573d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.kartu-gelap { background: #173d2d; color: #fff; border-radius: 16px; }
+.ikon-kotak { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: var(--mint); color: var(--hutan); font-size: 17px; }
+.nav-tenant a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--redup); font-size: 11px; font-weight: 500; }
+.nav-tenant a i { font-size: 17px; width: 48px; text-align: center; border-radius: 99px; padding: 1px 0; }
+.nav-tenant a.aktif { color: var(--hutan); font-weight: 700; }
+.nav-tenant a.aktif i { background: var(--mint); }
+.bawah-aman { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) {
+  .nav-tenant a { flex-direction: row; gap: 12px; font-size: 14px; padding: 10px; border-radius: 10px; }
+  .nav-tenant a.aktif { background: var(--mint); }
+  .nav-tenant a i { width: auto; padding: 0; }
+}
+.btn-check:checked + .btn-garis { background: var(--mint); border-color: #bcd4c2; color: var(--hutan); }
+
+/* Tabel & tombol panel admin dibuat ringkas */
+.admin .tabel tbody td { padding-top: 7px; padding-bottom: 7px; }
+.admin #panel .btn { padding-left: 6px; padding-right: 6px; white-space: nowrap; }
